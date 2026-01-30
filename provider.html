@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Provider Page</title>
+</head>
+<body>
+  <h1>Provider Page</h1>
+  <div id="slots"></div> <!-- appointment slots appear here -->
+
+  <script>
+    // Fetch slots from API and display them on the page
+    async function loadSlots() {
+      const response = await fetch("/api/slots");
+      const data = await response.json();
+
+      const container = document.getElementById("slots");
+      container.innerHTML = ""; // clear container
+
+      data.forEach(slot => {
+        container.innerHTML += `<div>Slot #${slot.id}: ${slot.startTime} to ${slot.endTime} - ${slot.status}</div>`;
+      });
+    }
+
+    loadSlots();
+  </script>
+</body>
+</html>
